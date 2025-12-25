@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرض تفاعلي في درس التشبيه</title>
+    <style>
+        body {
+            font-family: "Arial", sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #fff8f0;
+            color: #2c3e50;
+        }
+        h1, h2 {
+            color: #d35400;
+        }
+        p {
+            margin-bottom: 12px;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 2px solid #d35400;
+            border-radius: 10px;
+            background-color: #fef5e6;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3498db;
+        }
+        input[type=text] {
+            padding: 5px;
+            width: 200px;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .line-match {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        select {
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>فرض تفاعلي في درس التشبيه</h1>
+    <p>أجب عن الأسئلة التالية، ثم اضغط على زر "تصحيح" لمعرفة نتيجتك تلقائيًا.</p>
+
+    <!-- السؤال الأول: اختيار من متعدد -->
+    <div class="section">
+        <h2>السؤال الأول: اختر الإجابة الصحيحة</h2>
+        <div class="question">
+            1. التشبيه يتكون من عدة عناصر، أي مما يلي ليس من عناصر التشبيه؟<br>
+            <input type="radio" name="q1" value="a"> المشبه<br>
+            <input type="radio" name="q1" value="b"> المشبه به<br>
+            <input type="radio" name="q1" value="c"> أداة التشبيه<br>
+            <input type="radio" name="q1" value="d"> الزمن<br>
+        </div>
+        <div class="question">
+            2. أي من أنواع التشبيه لا يحتاج إلى أداة التشبيه؟<br>
+            <input type="radio" name="q2" value="a"> التشبيه التام<br>
+            <input type="radio" name="q2" value="b"> التشبيه البليغ<br>
+            <input type="radio" name="q2" value="c"> التشبيه المجمل<br>
+            <input type="radio" name="q2" value="d"> التشبيه المؤكد<br>
+        </div>
+    </div>
+
+    <!-- السؤال الثاني: املأ الفراغ -->
+    <div class="section">
+        <h2>السؤال الثاني: املأ الفراغ بما يناسب</h2>
+        <div class="question">
+            3. التشبيه هو ............. تربط بين شيئين، أحدهما حقيقي والآخر مجازي. <br>
+            <input type="text" id="q3">
+        </div>
+        <div class="question">
+            4. وجه الشبه هو ............. بين المشبه والمشبه به. <br>
+            <input type="text" id="q4">
+        </div>
+    </div>
+
+    <!-- السؤال الثالث: صل بخط (محاكاة) -->
+    <div class="section">
+        <h2>السؤال الثالث: صل بين العمودين</h2>
+        <div class="line-match">
+            <span>أ- المشبه</span>
+            <select id="match1">
+                <option value="">اختر</option>
+                <option value="a">الشيء الذي يُقارن به</option>
+                <option value="b">الشيء المراد وصفه</option>
+                <option value="c">أداة التشبيه</option>
+            </select>
+        </div>
+        <div class="line-match">
+            <span>ب- المشبه به</span>
+            <select id="match2">
+                <option value="">اختر</option>
+                <option value="a">الشيء الذي يُقارن به</option>
+                <option value="b">الشيء المراد وصفه</option>
+                <option value="c">وجه الشبه</option>
+            </select>
+        </div>
+        <div class="line-match">
+            <span>ج- وجه الشبه</span>
+            <select id="match3">
+                <option value="">اختر</option>
+                <option value="a">الصفة المشتركة بين المشبه والمشبه به</option>
+                <option value="b">الشيء المراد وصفه</option>
+                <option value="c">أداة التشبيه</option>
+            </select>
+        </div>
+    </div>
+
+    <button onclick="checkAnswers()">تصحيح</button>
+
+    <div class="result" id="result"></div>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+
+            // السؤال الأول: اختيار من متعدد
+            let q1 = document.querySelector('input[name="q1"]:checked');
+            if(q1 && q1.value === "d") score += 2;
+
+            let q2 = document.querySelector('input[name="q2"]:checked');
+            if(q2 && q2.value === "b") score += 2;
+
+            // السؤال الثاني: املأ الفراغ
+            let q3 = document.getElementById("q3").value.trim();
+            if(q3 === "رسم صورة ذهنية") score += 3;
+
+            let q4 = document.getElementById("q4").value.trim();
+            if(q4 === "الصفة المشتركة") score += 3;
+
+            // السؤال الثالث: صل بخط
+            let match1 = document.getElementById("match1").value;
+            let match2 = document.getElementById("match2").value;
+            let match3 = document.getElementById("match3").value;
+
+            if(match1 === "b") score += 2;
+            if(match2 === "a") score += 2;
+            if(match3 === "a") score += 2;
+
+            // عرض النتيجة
+            document.getElementById("result").innerHTML = "نتيجتك هي: " + score + " / 16";
+        }
+    </script>
+
+</body>
+</html>
